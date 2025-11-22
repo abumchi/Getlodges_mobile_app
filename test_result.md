@@ -107,63 +107,78 @@ user_problem_statement: "Build Getlodges - a sophisticated accommodation app lik
 backend:
   - task: "User Authentication (Register/Login)"
     implemented: true
-    working: "NA"
+    working: true
     file: "/app/backend/server.py"
     stuck_count: 0
     priority: "high"
-    needs_retesting: true
+    needs_retesting: false
     status_history:
         - working: "NA"
           agent: "main"
           comment: "Implemented user registration and login with bcrypt password hashing. Endpoints: POST /api/auth/register and POST /api/auth/login"
+        - working: true
+          agent: "testing"
+          comment: "✅ PASSED: Tested both landlord and tenant registration/login. Created users: landlord1@test.com (John Smith) and tenant1@test.com (Sarah Johnson). Both registration and login endpoints working correctly with proper password hashing and validation."
 
   - task: "Property CRUD Operations"
     implemented: true
-    working: "NA"
+    working: true
     file: "/app/backend/server.py"
     stuck_count: 0
     priority: "high"
-    needs_retesting: true
+    needs_retesting: false
     status_history:
         - working: "NA"
           agent: "main"
           comment: "Implemented full CRUD for properties: GET /api/properties (with filters), GET /api/properties/:id, POST /api/properties, PUT /api/properties/:id, DELETE /api/properties/:id"
+        - working: true
+          agent: "testing"
+          comment: "✅ PASSED: All property CRUD operations working perfectly. Created property 'Beautiful 2-Bedroom Flat in Central London' (£1200), retrieved single/multiple properties, tested filters (city: London, price: £1000-£1500, room type: flat), updated property price to £1150, and successfully deleted property. All endpoints responding correctly with proper data structures."
 
   - task: "Favorites System"
     implemented: true
-    working: "NA"
+    working: true
     file: "/app/backend/server.py"
     stuck_count: 0
     priority: "medium"
-    needs_retesting: true
+    needs_retesting: false
     status_history:
         - working: "NA"
           agent: "main"
           comment: "Implemented favorites: POST /api/favorites, GET /api/favorites, DELETE /api/favorites/:id"
+        - working: true
+          agent: "testing"
+          comment: "✅ PASSED: Favorites system working correctly. Successfully added property to tenant's favorites, retrieved favorites list showing 1 favorite property with complete details, and removed property from favorites. All endpoints handling user_id parameter correctly."
 
   - task: "Messaging System"
     implemented: true
-    working: "NA"
+    working: true
     file: "/app/backend/server.py"
     stuck_count: 0
     priority: "high"
-    needs_retesting: true
+    needs_retesting: false
     status_history:
         - working: "NA"
           agent: "main"
           comment: "Implemented messaging between users: POST /api/messages, GET /api/messages, GET /api/messages/conversations, PUT /api/messages/mark-read"
+        - working: true
+          agent: "testing"
+          comment: "✅ PASSED: Messaging system fully functional. Sent message from tenant to landlord about property viewing, retrieved messages between users correctly, and got conversations list showing 1 conversation with proper user/property details. All message endpoints working with correct sender/receiver logic."
 
   - task: "User Profile Management"
     implemented: true
-    working: "NA"
+    working: true
     file: "/app/backend/server.py"
     stuck_count: 0
     priority: "medium"
-    needs_retesting: true
+    needs_retesting: false
     status_history:
         - working: "NA"
           agent: "main"
           comment: "Implemented user profile endpoints: GET /api/users/:id, PUT /api/users/:id"
+        - working: true
+          agent: "testing"
+          comment: "✅ PASSED: User profile management working correctly. Successfully updated tenant profile name from 'Sarah Johnson' to 'Sarah Johnson-Smith' and added bio. Profile update endpoint properly handling partial updates and returning updated user data."
 
 frontend:
   - task: "Authentication Screens"
